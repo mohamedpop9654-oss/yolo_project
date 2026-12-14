@@ -10,3 +10,9 @@ MergedData/
 dataset_daily_v2/
 tts_cache/
 *.pt
+faces.json
+wallet.json
+settings.json
+assistant.log
+data_pro.yaml
+train_list.txt

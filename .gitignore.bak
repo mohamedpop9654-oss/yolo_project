@@ -1,0 +1,12 @@
+dist/
+build/
+__pycache__/
+.vscode/
+runs/
+datasets/
+AllData/
+AllData_BACKUP/
+MergedData/
+dataset_daily_v2/
+tts_cache/
+*.pt

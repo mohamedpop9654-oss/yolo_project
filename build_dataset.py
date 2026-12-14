@@ -30,13 +30,7 @@ MONEY_SRC = Path(r"E:\bank notes\archive\preprocessed")
 POTHOLE_SRC = Path("datasets/Pothole-obj.v1i.yolov8")
 OUT = Path("MergedData")
 
-# Class 0 is the pothole, money classes follow in this order.
-MONEY_FOLDERS = ["0.5 coin", "1", "1 coin", "5", "10", "10 new",
-                 "20", "20 new", "50", "100", "200"]
-NAMES = ["pothole", "half_pound_coin", "1_pound_note", "1_pound_coin",
-         "5_pound", "10_pound", "10_pound_new", "20_pound", "20_pound_new",
-         "50_pound", "100_pound", "200_pound"]
-FOLDER_TO_ID = {f.lower(): i + 1 for i, f in enumerate(MONEY_FOLDERS)}
+from egp_catalog import CLASS_NAMES as NAMES, FOLDER_TO_ID  # single source of truth
 
 IMG_EXT = {".jpg", ".jpeg", ".png"}
 FULL_BOX = (0.5, 0.5, 0.95, 0.95)  # whole-image box (used when no real box exists)
@@ -49,7 +43,7 @@ SPLIT_NAMES = {"train": "train", "valid": "valid", "val": "valid",
 SYNTH_PER_IMAGE = 2     # composites per real banknote train image (before the cap)
 COIN_SYNTH_PER_IMAGE = 6  # coins are small and hard: more composites each
 MAX_SYNTH = 6000        # hard cap on total composites
-COIN_IDS = {1, 3}       # half_pound_coin, 1_pound_coin
+COIN_IDS = {i for i, n in enumerate(NAMES) if "coin" in n}  # every coin class
 TIGHTEN_BOXES = True    # replace whole-image money boxes by a tight box when it can be found
 CANVAS = 640            # composite image size (square)
 
