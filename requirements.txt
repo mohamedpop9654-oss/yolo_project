@@ -1,0 +1,8 @@
+ultralytics
+opencv-python
+numpy
+sounddevice
+edge-tts
+SpeechRecognition
+anthropic
+pyinstaller
