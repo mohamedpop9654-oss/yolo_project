@@ -6,3 +6,6 @@ edge-tts
 SpeechRecognition
 anthropic
 pyinstaller
+pillow
+arabic-reshaper
+python-bidi

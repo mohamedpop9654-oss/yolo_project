@@ -11,8 +11,11 @@ DATA_DIR = (Path(os.environ.get("APPDATA", str(Path.home()))) / "SmartAssistant"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 SETTINGS_FILE = DATA_DIR / "settings.json"
 
-VOICES = {"Female (Salma)": "ar-EG-SalmaNeural", "Male (Shakir)": "ar-EG-ShakirNeural"}
-DEFAULTS = {"camera_index": 0, "mic_device": None, "voice": "ar-EG-SalmaNeural",
+VOICES = {"Female - Standard Arabic (Zariyah)": "ar-SA-ZariyahNeural",
+          "Male - Standard Arabic (Hamed)": "ar-SA-HamedNeural",
+          "Female - Egyptian (Salma)": "ar-EG-SalmaNeural",
+          "Male - Egyptian (Shakir)": "ar-EG-ShakirNeural"}
+DEFAULTS = {"camera_index": 0, "mic_device": None, "voice": "ar-SA-ZariyahNeural",
             "mirror": True, "allow_interrupt": False, "api_key": ""}
 
 

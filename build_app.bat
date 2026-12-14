@@ -24,12 +24,13 @@ if exist dist\SmartAssistant rmdir /s /q dist\SmartAssistant
 py -m PyInstaller --noconfirm --onedir --noconsole --name SmartAssistant ^
   --collect-all ultralytics --collect-all speech_recognition --collect-all sounddevice ^
   --collect-all _sounddevice_data --collect-all edge_tts --collect-all anthropic ^
-  --collect-all certifi --hidden-import tkinter smart_assistant.py
+  --collect-all certifi --hidden-import tkinter --hidden-import arabic_reshaper --hidden-import bidi.algorithm smart_assistant.py
 if errorlevel 1 goto :fail
 
 mkdir dist\SmartAssistant\models
 copy /y "%MODEL%" dist\SmartAssistant\models\best.pt
 copy /y yolov8s.pt dist\SmartAssistant\models\yolov8s.pt
+if exist face_models xcopy /e /i /y face_models dist\SmartAssistant\face_models
 
 echo.
 echo DONE: dist\SmartAssistant\SmartAssistant.exe
